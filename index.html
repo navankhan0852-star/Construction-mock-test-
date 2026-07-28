@@ -1,0 +1,203 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>construction Exam Quiz</title>
+
+    <!-- Meta Tags for Social Sharing -->
+    <meta property="og:title" content="construction Exam Quiz" />
+    <meta property="og:description" content="Japan Construction Skill Exam Practice Test and Quiz Application" />
+    <meta property="og:type" content="website" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .japanese-text {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen text-slate-800 flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-indigo-700 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-hard-hat text-2xl text-yellow-400"></i>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold tracking-wide">construction Exam Quiz</h1>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2 text-xs md:text-sm bg-indigo-800 px-3 py-1.5 rounded-full border border-indigo-500">
+                <i class="fa-solid fa-check-circle text-green-400"></i>
+                <span id="score-counter" class="font-semibold">Score: 0 / 0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-5xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+        <!-- Sidebar / Navigation -->
+        <aside class="lg:col-span-1 bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col h-fit">
+            <h2 class="text-lg font-bold text-slate-700 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-list-ol text-indigo-600"></i> Proshno Navigation
+            </h2>
+            
+            <div class="mb-4">
+                <label for="jump-select" class="block text-sm font-medium text-slate-600 mb-1">Proshno nirbachon korun:</label>
+                <select id="jump-select" class="w-full p-2 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    <!-- Dynamic options will be inserted here -->
+                </select>
+            </div>
+
+            <!-- Progress Info -->
+            <div class="space-y-2 text-sm text-slate-600 mb-4 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                <div class="flex justify-between">
+                    <span>Mot Proshno:</span>
+                    <span id="total-q-count" class="font-bold text-slate-800">189</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>Uttor Dewa Hoyeche:</span>
+                    <span id="answered-count" class="font-bold text-indigo-600">0</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 mt-2">
+                    <div id="progress-bar" class="bg-indigo-600 h-2.5 rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <button id="reset-btn" class="w-full py-2 px-4 bg-red-50 text-red-600 hover:bg-red-100 font-semibold rounded-lg border border-red-200 transition text-sm flex items-center justify-center gap-2">
+                <i class="fa-solid fa-rotate-right"></i> Reset Test
+            </button>
+        </aside>
+
+        <!-- Quiz Area -->
+        <section class="lg:col-span-3 flex flex-col gap-4">
+            
+            <div id="quiz-card" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between min-h-[350px]">
+                <div>
+                    <!-- Question Header -->
+                    <div class="flex justify-between items-center mb-4">
+                        <span id="q-number" class="bg-indigo-100 text-indigo-800 text-sm font-bold px-3 py-1 rounded-full">
+                            Proshno 1 / 189
+                        </span>
+                        <span id="q-status" class="text-xs font-semibold px-2.5 py-1 rounded hidden">
+                            <!-- Status badge -->
+                        </span>
+                    </div>
+
+                    <!-- Question Text -->
+                    <div id="q-text" class="text-lg md:text-xl font-bold text-slate-800 mb-6 japanese-text leading-relaxed">
+                        <!-- Question content -->
+                    </div>
+
+                    <!-- Diagram Indicator -->
+                    <div id="q-image-container" class="hidden mb-6 flex justify-center">
+                        <div class="p-3 border border-slate-200 rounded-lg bg-slate-50 max-w-sm text-center">
+                            <div class="text-slate-600 font-medium text-sm">
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Options List -->
+                    <div id="options-container" class="space-y-3 mb-6">
+                        <!-- Options injected dynamically -->
+                    </div>
+                </div>
+
+                <!-- Explanation / Correct Answer Alert -->
+                <div id="feedback-box" class="hidden p-4 rounded-lg mb-4 text-sm font-medium">
+                    <!-- Feedback injected dynamically -->
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button id="prev-btn" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Purboborti (Prev)
+                    </button>
+                    
+                    <button id="next-btn" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-sm transition flex items-center gap-2">
+                        Poroborti (Next) <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 text-center py-4 text-sm mt-auto">
+        <p>construction Exam Quiz • Online Self-Assessment Test</p>
+    </footer>
+
+    <!-- JavaScript Data and Logic -->
+    <script>
+        const questions = [
+            { id: 1, text: "(1) ながれよくこうじをすすめるには、せんもんこうじぎょうしゃかんのなにがたいせつですか", options: ["1. いったいかん", "2. チームワーク", "3. うちあわせ"], correct: 2, explanation: "Sothik uttor: 3. うちあわせ (Kaj shundorভাবে chalanor jonno meeting ba alochona dorkar.)" },
+            { id: 2, text: "(2) けんせつこうじをけんせつぎょうしゃにちゅうもんすること そしきやきぎょうをなんと言いますか", options: ["1. チームワーク", "2. かんりしゃ", "3. せんもんこうじぎょうしゃ", "4. はっちゅうしゃ"], correct: 3, explanation: "Sothik uttor: 4. はっちゅうしゃ (Order prodankari ba client.)" },
+            { id: 3, text: "(3) せっけいしゃのしごとをなんですか", options: ["1. こうじがずめんどおりにおこなわれているかどうかをかくにんするぎじゅつしゃです。", "2. はっちゅうしゃのようきゅうをじつげんするためのせっけいとしょをさくせいするぎじゅつしゃです。", "3. こうじげんばをかんとくし、しきをとるぎじゅつしゃです。"], correct: 1, explanation: "Sothik uttor: 2 (Designer-er kaj holo client-er dabi onujayi blueprint toiri kora.)" },
+            { id: 4, text: "(4) にほんの けんせつげんばでたいせつにしていることは、なんですか", options: ["1. はっちゅうしゃ", "2. いったいかん", "3. けんせつげんばでのじこをふせぐ"], correct: 2, explanation: "Sothik uttor: 3. けんせつげんばでのじこをふせぐ (Construction site-e durghotona rodh kora shobcheye gurutwopurno.)" },
+            { id: 5, text: "(5) にほんのけんせつげんばでよくつかわれる あいさつにはなんですか", options: ["1. ごあんぜん", "2. おつかれさまです"], correct: 0, explanation: "Sothik uttor: 1. ごあんぜんに (Nirapotta shuveccha.)" },
+            { id: 6, text: "(6) かせんにながれる みずのりょうをちょうせいするこうじをなんと言いますか", options: ["a. かいがんこうじ", "b. ダム こうじ", "c. どうろこうじ"], correct: 1, explanation: "Sothik uttor: b. ダム こうじ (Dam construction work nodir panir poriman niyontron kore.)" },
+            { id: 7, text: "(7) ひとやくるまがつうこうするための作るこうじなんですか", options: ["a. かいがんこうじ", "b. ダム こうじ", "c. どうろこうじ"], correct: 2, explanation: "Sothik uttor: c. どうろこうじ (Rasta toirir kaj.)" },
+            { id: 8, text: "(8) さんがく トンネルは、、主しゅとしてさんがくぶのこうがんをくっさくするトンネル こうほう", options: ["a. かいさくトンネル", "b. さんがくトンネル", "c. すいしんトンネル", "d. シールドトンネル"], correct: 1, explanation: "Sothik uttor: b. さんがくトンネル (Mountain Tunnel Method.)" },
+            { id: 9, text: "(9) ちひょうめん から どどめしほこうでじやまのほうかいをふせぎながらくっさくするなんと言いますか", options: ["a. かいさくトンネル", "b. さんがくトンネル", "c. すいしんトンネル", "d. シールドトンネル"], correct: 0, explanation: "Sothik uttor: a. かいさくトンネル (Cut and Cover Tunneling)." },
+            { id: 10, text: "(10) うみやかわをわたるためのつうろとなるはしをなんと言いいますか", options: ["a. かいがんこうじ", "b. ダム こうじ", "c. どうろ こうじ", "d. きょうりょうこうじ"], correct: 3, explanation: "Sothik uttor: d. きょうりょうこうじ (Bridge construction work.)" },
+            { id: 11, text: "(11) みなとやくうこうなどのしせつをうみやかわにけんせつする こうじをなんと言いいますか", options: ["a. かいがんこうじ", "b. どうろこうじ", "c. きょうりょうこうじ", "d. かいようどぼくこうじ"], correct: 3, explanation: "Sothik uttor: d. かいようどぼくこうじ (Marine civil engineering)." },
+            { id: 12, text: "(12) ふねがとまる がんぺきなみをふせぐぼうはていふねがあんぜんにとある こうろこうじょうなどが建たつする なんと言か", options: ["a. かいようどぼくこうじ", "b. かいがんこうじ", "c. うめたてち"], correct: 1, explanation: "Sothik uttor: b. かいがんこうじ (Coastal construction)." },
+            { id: 13, text: "(13) マンションやこだてなどのじゅうたく、ビル、びょういん、がっこう、レストランなど、せいかつするために ひつよう たてものを作るこうじをなんと言いいますか。", options: ["1. じゅんびこうじ", "2. けんちくこうじ", "3. どぼくこうじ"], correct: 1, explanation: "Sothik uttor: 2. けんちくこうじ (Building construction)." },
+            { id: 14, text: "(14) てっきんコンクリート こうぞうはなんとよばれますか。", options: ["1. てっきんをくんだかたわくにコンクリートをながしこんでかためたこうぞうをしています。", "2. はしらやはりにてっこつをしようしたこうぞうをしています。"], correct: 0, explanation: "Sothik uttor: 1 (Reinforced Concrete Structure)." },
+            { id: 15, text: "(15) てっこつぞうはなんとよばれますか。", options: ["1. てっきんをくんだかたわくにコンクリートをながしこんでかためたこうぞうをしています。", "2. はしらやはりにてっこつをしようしたこうぞうをしています。", "3. てっこつのまわりにてっきんをくんで、コンクリートをうちこんでたてものを作つくりま。"], correct: 1, explanation: "Sothik uttor: 2 (Steel Frame Structure)." },
+            { id: 16, text: "(16) もくぞう なんとよばれますか。", options: ["1. いっぱんじゅうたくでおおくもちいられる こうぞうで、はしらやはりにもくざいをしようたたてもののこうぞうのことです", "2. はしらやはりにてっこつをしようしたこうぞうをしています。", "3. てっこつのまわりにてっきんをくんで、コンクリートをうちこんでたてものを作つくり。"], correct: 0, explanation: "Sothik uttor: 1 (Wooden Structure)." },
+            { id: 17, text: "(17) くっさくこうじによってつちのかべがくずれないようにすることをなんといいますか。", options: ["1. じゅんびこうじ", "2. どぼくこうじ", "3. やまどめこうじ", "4. くいこうじ"], correct: 2, explanation: "Sothik uttor: 3. やまどめこうじ (Mati dhoshe pora rodher babostha)." },
+            { id: 18, text: "(18) ちちゅうにかりのかべをつくり、かべがくずれないようにささえるをなんといいますか", options: ["1. どぼく", "2. やまどめ", "3. くいこうじ", "4. しほこう"], correct: 3, explanation: "Sothik uttor: 4. しほこう (Shoring Support)." },
+            { id: 19, text: "(19) たてものをささえるためのくいをちちゅうにうめ込こみをなんといいますか。", options: ["1. どぼく", "2. やまどめ", "3. くいこうじ", "4. しほこう"], correct: 2, explanation: "Sothik uttor: 3. くいこうじ (Piling Work)." },
+            { id: 20, text: "(20) げんばで作るくいのこうほうはなんとよばれますか。", options: ["1. きせいくい", "2. ばしょうち コンクリートくい"], correct: 1, explanation: "Sothik uttor: 2. ばしょうち コンクリートくい (Cast-in-place pile)." },
+            { id: 21, text: "(21) こうじょうでせいさくしたくいをはこびこんで作るくいのこうほうはなんとよばれますか。", options: ["1. きせいくい", "2. ばしょうち コンクリートくい"], correct: 0, explanation: "Sothik uttor: 1. きせいくい (Precast Pile)." },
+            { id: 22, text: "(22) 地面より下の構造物を作るために、地面を掘削するをなん言いますか", options: ["1. ちかくたいこうじ", "2. どこうじ", "3. くいこうじ"], correct: 1, explanation: "Sothik uttor: 2. どこうじ (Mati khonon-er kaj)." },
+            { id: 23, text: "(23) 基礎、柱、梁、壁面、床などで構成される建物の構造部分をなんと言いいますか", options: ["1. ちかくたいこうじ", "2. どこうじ", "3. くいこうじ", "4. くたい"], correct: 3, explanation: "Sothik uttor: 4. くたい (Mul Structure/Skeleton)." },
+            { id: 24, text: "(24) 土工事完了後は、地下の行なわれる工事をなんと言いいますか", options: ["1. くたいこうじ", "2. どこうじ", "3. くいこうじ", "4. ちかくたいこうじ"], correct: 3, explanation: "Sothik uttor: 4. ちかくたいこうじ (Underground Structure Work)." },
+            { id: 25, text: "(25) 大きな建物の建築では、重量鉄骨を使って骨組がつくられます。この工事をなんと言いいますか", options: ["1. ちかくたいこうじ", "2. どこうじ", "3. くいこうじ", "4. てっこつこうじ"], correct: 3, explanation: "Sothik uttor: 4. てっこつこうじ (Steel Framing Construction)." },
+            { id: 26, text: "(26) 建物を地震の揺れに強くすることで倒壊を防ぐために工事をなんと言いいますか", options: ["1. てっこつこうじ", "2. いしこうじ", "3. たいしんこうじ"], correct: 2, explanation: "Sothik uttor: 3. たいしんこうじ (Seismic Resistant Work)." },
+            { id: 27, text: "(27) 地震のエネルギーを建物に伝にくくするために、基礎部分にアイソレータやダンパーなどの取り付ける機構をなんと言いいますか", options: ["1. めんしんそうち", "2. バックホウ", "3. クラムシェル"], correct: 0, explanation: "Sothik uttor: 1. めんしんそうち (Seismic Isolation Device)." },
+            { id: 28, text: "(28) これはなんと言いいますか", options: ["1. バックホウ", "2. めんしんそうち", "3. クラムシェル"], correct: 1, explanation: "Sothik uttor: 2. めんしんそうち (Seismic Isolator)." },
+            { id: 29, text: "(29) インターネットでじょうほうをつたえて、りようするためのネットワークをこうちくするこうじををなんと言いいますか。", options: ["1. せつびこうじ", "2. でんきつうしんこうじ", "3. けんちくこうじ"], correct: 1, explanation: "Sothik uttor: 2. でんきつうしんこうじ (Telecommunications Work)." },
+            { id: 30, text: "(30) つうしんケーブルがつかって、しんごうをでんそうするためのほうほうはなんですか。", options: ["1. ゆうせん", "2. むせん"], correct: 0, explanation: "Sothik uttor: 1. ゆうせん (Wired Communication)." },
+            { id: 31, text: "(31) おんどしつどのちょうせいや、かいてきにすごすためのくうきのせいじょうをおこなうせつびををなんと言いいますか。", options: ["1. でんきつうしんこうじ", "2. れいとうくうちょうせつびこうじ", "3. せつびこうじ"], correct: 1, explanation: "Sothik uttor: 2. れいとうくうちょうせつびこうじ (HVAC/Air Conditioning Work)." },
+            { id: 32, text: "(32) みずやゆをもちいて、じゅうかんきょう えいせいてきに、そしてせいけつに たもつためにひつようなせつびをせっちするためのこうじはなんですか。", options: ["1. きゅうはいすいえいせいせつびこうじ", "2. れいとうくうちょうせつびこうじ"], correct: 0, explanation: "Sothik uttor: 1. きゅうはいすいえいせいせつびこうじ (Plumbing and Drainage)." },
+            { id: 33, text: "(33) しょうぼうせつびこうじをなんよばれますか。", options: ["1. おんど、しつど、のちょうせいや...", "2. みずやゆをもちいて...", "3. かさいからひとやたてものをまもるためのせつびこうじを行おこないます。"], correct: 2, explanation: "Sothik uttor: 3 (Firefighting Equipment Installation)." },
+            { id: 34, text: "(34) かんちきや はっしんき からの しんごうをじゅしんし、かさいのはっせいをつうちするききのなまえはなんですか。", options: ["1. スプリンクラー", "2. かさいじゅしんき", "3. しょうか=ポンプ"], correct: 1, explanation: "Sothik uttor: 2. かさいじゅしんき (Fire Alarm Receiver Panel)." },
+            { id: 35, text: "(35) かさいのねつによって じどうてきにさんすいする ききのなまえはなんですか。", options: ["1. スプリンクラー", "2. かさいじゅしんき", "3. しょうか=ポンプ"], correct: 0, explanation: "Sothik uttor: 1. スプリンクラー (Fire Sprinkler)." },
+            { id: 36, text: "(36) かさいのはっせいときやしょうかかつどう ときにみずをきょうきゅうするためのせっちされたこうじはなんですか。", options: ["1. スプリンクラー", "2. かさいじゅしんき", "3. しょうか=ポンプ"], correct: 2, explanation: "Sothik uttor: 3. しょうかポンプ (Fire Pump)." },
+            { id: 37, text: "(37) どしゃやがんせきをほってとりのぞくさぎょうをなんよばれますか。", options: ["1. くっさくさぎょう", "2. はっぱ", "3. うめもどし", "4. もりど"], correct: 0, explanation: "Sothik uttor: 1. くっさくさぎょう (Excavation Work)." },
+            { id: 38, text: "(38) もりどのさぎょうはなんですか。", options: ["1. じめんをくっさくして...", "2. じめんがちんかしないように...", "3. しゃめんやへいたんでないとちにつちをもってたいらにすることです。"], correct: 2, explanation: "Sothik uttor: 3 (Embankment/Mati voration)." },
+            { id: 39, text: "(39) じゅんびやきそこうじがおわったあと、よぶんなくうかんをつちでうめるさぎょうをなん言いますか。", options: ["1. もりど", "2. しめかため", "3. うめもどし", "4. くっさく"], correct: 2, explanation: "Sothik uttor: 3. うめもどし (Backfilling)." },
+            { id: 40, text: "(40) じめんがちんかしないようにたたいたりしんどうをくわたりすることで、どしゃのすきまをすくなくするさぎょうをなんと言いいますか。", options: ["1. もりど", "2. しめかため", "3. うめもどし", "4. くっさく"], correct: 1, explanation: "Sothik uttor: 2. しめかため (Compaction)." },
+            { id: 41, text: "(41) しゅんせつこうじのさくひんとはどういういみですか。", options: ["1. しゃめんやへいたんでない...", "2. うみやかわなどのそこのどしゃをとりのぞくこうじです。", "3. どしゃをあつめてあたらしいとちをつくるこうじです。"], correct: 1, explanation: "Sothik uttor: 2 (Dredging Work)." },
+            { id: 42, text: "(42) しゅんせつこうじでとりのぞかれたどしゃをふねやきかいではこんで、うみのなかに入いれてあたらしい ばしょつくるこうじをなんよばれますか。", options: ["1. がんぺきこうじ", "2. うめたてこうじ", "3. ぼうはていこうじ"], correct: 1, explanation: "Sothik uttor: 2. うめたてこうじ (Reclamation Work)." },
+            { id: 43, text: "(43) みなとでふねからにもつをつんだり おろろしたりするためにふねがとまるしせつをなんよばれますか。", options: ["1. がんぺきこうじ", "2. うめたてこうじ", "3. ぼうはていこうじ", "4. すいげんせいこうじ"], correct: 0, explanation: "Sothik uttor: 1. がんぺきこうじ (Quay Wall)." },
+            { id: 44, text: "(44) ふねがあんぜんにとまったりできるようにするためなみがみなとにはいらないようにするしせつをなんと言いいますか。", options: ["1. がんぺきこうじ", "2. うめたてこうじ", "3. ぼうはていこうじ", "4. すいげんせいこうじ"], correct: 2, explanation: "Sothik uttor: 3. ぼうはていこうじ (Breakwater)." },
+            { id: 45, text: "(45) どうろに、アスファルトやコンクリートをしきかためるこうじをなんと言いいますか。", options: ["1. がんぺきこうじ", "2. うめたてこうじ", "3. ぼうはていこうじ", "4. ほそうこうじ"], correct: 3, explanation: "Sothik uttor: 4. ほそうこうじ (Paving Work)." },
+            { id: 46, text: "(46) ろしょうの上うえに砕石さいせきなどを敷しいてなんそうをつくりますか。", options: ["1. きそう", "2. ろしょう", "3. ろばん", "4. ひょうそう"], correct: 2, explanation: "Sothik uttor: 3. ろばん (Road Subbase Layer)." },
+            { id: 47, text: "(47) ひょうめん からみえるアスファルトやコンクリートの下したにいくつか の層そうがありますいちばんしたの層そうで、全すべてのおもさが加くわわるぶぶんはなんそうと言いいますか。", options: ["1. きそう", "2. ろしょう", "3. ろばん", "4. ひょうそう"], correct: 1, explanation: "Sothik uttor: 2. ろしょう (Roadbed Layer)." },
+            { id: 48, text: "(48) アスファルト フィニッシャー と言いうきかいをつかって、ろばんの上うえにアスファルトをしきならするそうはなんですか。", options: ["1. きそう", "2. ろしょう", "3. ろばん", "4. ひょうそう"], correct: 0, explanation: "Sothik uttor: 1. きそう (Base Course Layer)." },
+            { id: 49, text: "(49) たてものやきょうりょうなどの、コンクリートで覆おおわれたこうぞうぶつは、ほねぐみとして何がつかわれていますか。", options: ["1. てっきん", "2. てっこつ", "3. てつざい"], correct: 0, explanation: "Sothik uttor: 1. てっきん (Rebar/Rod)." },
+            { id: 50, text: "(50) てっきんこうじがおわると、てっきんのまわりに コンクリートをながしこむためのわくをつくる。が行おこなわれます。", options: ["1. てっきんこうじ", "2. てっこつこうじ", "3. てつざい こうじ", "4. かたわくこうじ"], correct: 3, explanation: "Sothik uttor: 4. かたわくこうじ (Formwork)." },
+            { id: 51, text: "(51) てっきんは、ながさが足たりない場合ばあいには、てっきんとてっきんのつなぎためのこうていはなんですか。", options: ["1. てつざい こうじ", "2. てっきんつぎてこうじ", "3. かたわくこうじ"], correct: 1, explanation: "Sothik uttor: 2. てっきんつぎてこうじ (Rebar Jointing Work)." },
+            { id: 52, text: "(52) ガスあっせつつぎてはなんですか。", options: ["1. てっきんのせつごうめんを「アークようせつ」でせつごうする...", "2. ガスでてっきんとてっきんのつなぐぶぶんをかねつして、じくほうこうにあつりょくをかけてせつごうする工こうほうです。", "3. カプラーというぶざいを用もちいてせつごうするこうほうです。"], correct: 1, explanation: "Sothik uttor: 2 (Gas Pressure Welding Method)." },
+            { id: 53, text: "(53) ようせつつぎてはなんですか。", options: ["1. てっきんのせつごうめんを「アークようせつ」でせつごうする こうほう", "2. ガスでてっきんとてっきんのつなぐぶぶんをかねつして...", "3. カプラーというぶざいを用もちいてせつごうするこうほうです"], correct: 0, explanation: "Sothik uttor: 1 (Arc Welding Joint Method)." },
+            { id: 54, text: "(54) きかいしきつぎてはなんですか。", options: ["1. てっきんのせつごうめんを「アークようせつ」で...", "2. ガスでてっきんとてっきんのつなぐぶぶんをかねつして...", "3. カプラーというぶざいを用もちいてせつごうするこうほうです"], correct: 2, explanation: "Sothik uttor: 3 (Mechanical Joint using Couplers)." },
+            { id: 55, text: "(55) ほそいてっきんでもちいらてっきんとてっきんがかさなるぶぶんは、なんよばれますか。", options: ["1. きかいしきつぎて", "2. ようせつつぎて", "3. かさねつぎて", "4. ガスあっせつつぎて"], correct: 2, explanation: "Sothik uttor: 3. かさねつぎて (Lap Joint)." },
+            { id: 56, text: "(56) ぼざいようせつしたいざいりょうをとかしてせつごうする ほうほうと、ようせつぼうとぼざいをとかしてせつごうするほうほうはなんですか。", options: ["1. あっせつ", "2. ゆうせつ", "3. ろうせつ"], correct: 1, explanation: "Sothik uttor: 2. ゆうせつ (Fusion Welding)." },
+            { id: 57, text: "(57) ぼざい より とけるおんどがひくいようざいをとかして、せっちゃくざいのやくわりをもたせてつごうするようせつほうほうはなんですか。", options: ["1. あっせつ", "2. ゆうせつ", "3. ろうせつ"], correct: 2, explanation: "Sothik uttor: 3. ろうせつ (Brazing/Soldering)." },
+            { id: 58, text: "(58) かたわくがかんせいすると、そのなかにコンクリートを打うち込こみをなん言いますか。", options: ["1. だせつ", "2. ネコ", "3. なまコン"], correct: 0, explanation: "Sothik uttor: 1. だせつ (Concrete Po
